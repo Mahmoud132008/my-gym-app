@@ -1,15 +1,16 @@
-const APP_CACHE = 'ironlite-app-v1';
+const APP_CACHE = 'ironlite-app-v2';
 const IMG_CACHE = 'ironlite-exercise-img-v1';
 const MAX_CACHED_IMAGES = 120;
 
 const PRECACHE_URLS = [
-  '/',
-  '/index.html',
-  '/manifest.json',
-  '/icon.svg',
-  '/pwa-192x192.png',
-  '/pwa-512x512.png',
-  '/apple-touch-icon.png',
+  './',
+  './index.html',
+  './manifest.json',
+  './icon.svg',
+  './pwa-192x192.png',
+  './pwa-512x512.png',
+  './pwa-maskable-512x512.png',
+  './apple-touch-icon.png',
 ];
 
 self.addEventListener('install', (event) => {
@@ -98,10 +99,10 @@ self.addEventListener('fetch', (event) => {
         fetch(request)
           .then((response) => {
             const copy = response.clone();
-            caches.open(APP_CACHE).then((cache) => cache.put('/index.html', copy));
+            caches.open(APP_CACHE).then((cache) => cache.put('./index.html', copy));
             return response;
           })
-          .catch(() => caches.match('/index.html').then((r) => r || caches.match('/')))
+          .catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
       );
       return;
     }
