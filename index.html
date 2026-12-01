@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" dir="ltr" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>IronLite — Offline Gym &amp; Fitness Tracker</title>
+    <meta name="description" content="Ultra-lightweight offline-first gym workout tracker, split builder, calorie calculator, and muscle recovery monitor." />
+    <meta property="og:title" content="IronLite — Offline Gym &amp; Fitness Tracker" />
+    <meta property="og:description" content="Ultra-lightweight offline-first gym workout tracker, split builder, calorie calculator, and muscle recovery monitor." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0B0F14" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="IronLite" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var raw = localStorage.getItem('ironlite_settings');
+          if (raw) {
+            var s = JSON.parse(raw);
+            if (s.theme === 'light') {
+              document.documentElement.classList.remove('dark');
+            } else {
+              document.documentElement.classList.add('dark');
+            }
+            if (s.language === 'ar') {
+              document.documentElement.dir = 'rtl';
+              document.documentElement.lang = 'ar';
+            } else if (s.language === 'ja') {
+              document.documentElement.dir = 'ltr';
+              document.documentElement.lang = 'ja';
+            }
+            if (s.ultraLite) {
+              document.documentElement.classList.add('ultra-lite');
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F6F7F9] text-slate-900 dark:bg-[#0B0F14] dark:text-slate-100 antialiased selection:bg-amber-500/30">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
